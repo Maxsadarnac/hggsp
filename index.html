@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de Révision HGGSP — Enrichie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f13;--card:#16161e;--card2:#1c1c26;--border:#2a2a3a;--text:#e8e6f0;--muted:#8884a0;--violet:#9b59f5;--violet-light:#c49fff;--violet-bg:rgba(155,89,245,0.12);--blue:#4a9eff;--blue-light:#a3d0ff;--blue-bg:rgba(74,158,255,0.12);--accent:#f5c842;--accent-bg:rgba(245,200,66,0.08);--added:rgba(80,200,120,0.07);--added-border:rgba(80,200,120,0.3);--added-text:#90e8a0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Source Sans 3',sans-serif;font-weight:300;line-height:1.7;min-height:100vh;}
+header{text-align:center;padding:3rem 2rem 2rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#13101f 0%,var(--bg) 100%);}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:.12em;color:var(--text);margin-bottom:.5rem;}
+header .ac{color:var(--violet);}
+header p{color:var(--muted);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;}
+nav{display:flex;border-bottom:1px solid var(--border);overflow-x:auto;background:var(--card);position:sticky;top:0;z-index:100;}
+nav::-webkit-scrollbar{height:3px;}nav::-webkit-scrollbar-thumb{background:var(--violet);}
+.tb{flex:1 0 auto;background:none;border:none;color:var(--muted);padding:1rem 1.2rem;font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;}
+.tb:hover{color:var(--text);background:rgba(255,255,255,.03);}
+.tb.active{color:var(--violet-light);border-bottom-color:var(--violet);background:var(--violet-bg);}
+main{max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+.tp{display:none;animation:fi .3s ease;}.tp.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.tt{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--violet-light);border-left:4px solid var(--violet);padding:.8rem 1.2rem;background:var(--violet-bg);border-radius:0 8px 8px 0;margin-bottom:2rem;}
+.sp{margin-bottom:1.5rem;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.sph{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.2rem;background:var(--blue-bg);border-bottom:1px solid rgba(74,158,255,.2);cursor:pointer;user-select:none;gap:1rem;}
+.sph:hover{background:rgba(74,158,255,.18);}
+.spt{font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue-light);}
+.ch{color:var(--blue);font-size:1rem;transition:transform .25s;flex-shrink:0;}
+.sp.open .ch{transform:rotate(180deg);}
+.spb{display:none;padding:1.2rem 1.4rem 1.4rem;background:var(--card2);}
+.sp.open .spb{display:block;}
+.st{margin-top:1.2rem;}.st:first-child{margin-top:0;}
+.stl{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);padding:.3rem .6rem;border-radius:4px;background:var(--accent-bg);display:inline-block;margin-bottom:.7rem;}
+ul.pts{list-style:none;padding:0;}
+ul.pts li{position:relative;padding:.3rem 0 .3rem 1.2rem;font-size:.9rem;color:var(--text);border-bottom:1px solid rgba(255,255,255,.04);}
+ul.pts li:last-child{border-bottom:none;}
+ul.pts li::before{content:'›';position:absolute;left:0;color:var(--violet);font-size:1rem;line-height:1.7;}
+ol.sp2{padding-left:1.4rem;margin-top:.3rem;}
+ol.sp2 li{font-size:.87rem;color:#c8c5da;padding:.15rem 0;}
+.ad{background:var(--added);border-left:3px solid var(--added-border);border-radius:0 5px 5px 0;padding:.55rem .8rem .55rem 1rem;margin-top:.5rem;font-size:.86rem;color:#c6f5d0;}
+.al{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--added-text);background:rgba(80,200,120,.15);padding:.05rem .4rem;border-radius:3px;margin-bottom:.25rem;}
+.tg{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .5rem;border-radius:3px;margin-right:.4rem;vertical-align:middle;}
+.tr{background:rgba(74,158,255,.15);color:var(--blue-light);}
+.to{background:rgba(155,89,245,.15);color:var(--violet-light);}
+.tf{background:rgba(255,100,100,.12);color:#ff9a9a;}
+.tc{background:rgba(245,200,66,.12);color:var(--accent);}
+.td{background:rgba(255,255,255,.07);color:var(--muted);}
+.ctrl{display:flex;gap:.6rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.cb{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:.4rem 1rem;font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;cursor:pointer;transition:all .15s;}
+.cb:hover{color:var(--text);border-color:var(--violet);}
+#st{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--violet);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:200;box-shadow:0 4px 20px rgba(155,89,245,.4);}
+#st.v{display:flex;}
+@media(max-width:600px){.spt{font-size:.75rem;}.tt{font-size:1.1rem;}main{padding:1.2rem 1rem 3rem;}}
+</style>
+</head>
+<body>
+<header><h1>HGGSP <span class="ac">—</span> Bac</h1><p>Fiche de révision enrichie · 4 grands thèmes</p></header>
+<nav>
+<button class="tb active" onclick="show(0)">① Guerre &amp; Paix</button>
+<button class="tb" onclick="show(1)">② Environnement</button>
+<button class="tb" onclick="show(2)">③ Histoire &amp; Mémoire</button>
+<button class="tb" onclick="show(3)">④ Nouveaux Espaces</button>
+</nav>
+<main>
+
+<!-- T1 -->
+<div class="tp active" id="t0">
+<div class="tt">Faire la Guerre, Faire la Paix</div>
+<div class="ctrl"><button class="cb" onclick="ea(0)">Tout ouvrir</button><button class="cb" onclick="ca(0)">Tout fermer</button></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Modèle de Clausewitz (3 temps)</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts"><li>= la continuation de la politique par d'autres moyens. Objectif est d'imposer sa vision sur l'autre. La guerre est un art exigeant.<div class="ad"><span class="al">+</span> Clausewitz (général prussien, XIXe) conçoit la guerre comme un outil rationnel au service de la politique : elle n'est jamais une fin en soi mais un moyen de contraindre l'adversaire à accepter sa volonté.</div></li></ul>
+<ol class="sp2" style="margin-top:.6rem">
+<li>Effectif jusqu'au XXe<div class="ad"><span class="al">+</span> La guerre reste un affrontement entre États souverains avec des armées professionnelles, selon des règles relativement codifiées (droit des gens).</div></li>
+<li>Fissure à partir du XXe (1ère et 2e guerre mondiale + guerre froide)<div class="ad"><span class="al">+</span> Les guerres totales mobilisent les sociétés entières (civils, économies, propagande) et les objectifs dépassent la simple imposition de volonté politique : il s'agit d'anéantir l'ennemi idéologique.</div></li>
+<li>Remis en cause à partir de 1991 (fin de la guerre froide) → terrorisme<div class="ad"><span class="al">+</span> Apparition d'acteurs non-étatiques (groupes terroristes, milices) qui contournent le modèle classique : la guerre n'est plus déclarée entre États mais asymétrique et diffuse.</div></li>
+</ol>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Traités de Westphalie (1648)</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts">
+<li>Fin de la guerre de 30 ans (1618-1648)<div class="ad"><span class="al">+</span> Conflit religieux et politique qui ravage l'Europe centrale : environ 8 millions de morts. Les traités sont signés à Osnabrück et Münster.</div></li>
+<li><span class="tg to">Objectif</span> Établir la paix, diviser le pouvoir de façon plus équilibrée en Europe (fin de la domination des Habsbourg) — Saint Empire Germanique = affaibli</li>
+<li>Système Westphalien = poursuivi au long du XVIIe et du XVIIIe avec la tenue de congrès + signature de paix.<div class="ad"><span class="al">+</span> Ce système pose les bases de la souveraineté étatique et de l'égalité entre États : chaque État est souverain sur son territoire, principe fondateur du droit international moderne.</div></li>
+</ul>
+<div class="st"><div class="stl">Exemple : Traité de Paris (1763) → Guerre de 7 ans</div>
+<ul class="pts">
+<li>France (Autriche) vs Grande-Bretagne (Prusse)</li>
+<li>Tensions religieuses, concurrence politique, rivalité impériale et commerciale</li>
+<li>Conséquences sur la population (Acadiens → déportés vers des colonies Britanniques)</li>
+<li><span class="tg tc">Conséquences</span> Renforcement du pouvoir maritime et du contrôle des mers pour la Grande-Bretagne + récupération de territoire Français grâce au Traité de Paris</li>
+<li><span class="tg tc">Conclusion</span> Guerre globale, bataille qui se déroule dans le monde (Europe, Amérique, Afrique)<div class="ad"><span class="al">+</span> Considérée par certains historiens comme la première guerre véritablement mondiale par son étendue géographique (combats en Inde, en Amérique du Nord, aux Antilles, en Afrique).</div></li>
+</ul></div>
+<div class="st"><div class="stl">Rupture du système Westphalien = XIXe</div>
+<ul class="pts">
+<li>→ Révolution Française + guerres Napoléoniennes</li>
+<li>Idées révolutionnaires françaises se répandent dans l'Europe<div class="ad"><span class="al">+</span> Liberté, égalité, souveraineté du peuple : ces idées fragilisent les monarchies et alimentent les mouvements nationaux à travers toute l'Europe.</div></li>
+<li>Naissance d'une tactique militaire (mouvements des troupes)<div class="ad"><span class="al">+</span> Napoléon révolutionne l'art militaire : manœuvres rapides, corps d'armée autonomes — il rompt avec les guerres de position du XVIIIe.</div></li>
+<li>Nouveau type de guerre = armée est citoyenne et elle combat face aux monarchies européennes<div class="ad"><span class="al">+</span> La levée en masse (1793) institue la conscription : tout citoyen devient soldat. C'est une rupture majeure qui transforme la guerre en affaire nationale et populaire.</div></li>
+<li>Éveil du nationalisme à la fin du XIXe<div class="ad"><span class="al">+</span> L'unification allemande (1871) et italienne, ainsi que les revendications des peuples slaves dans l'Empire austro-hongrois, créent de nouvelles tensions qui mèneront à 1914.</div></li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">SDN</span><span class="ch">▾</span></div><div class="spb">
+<div class="ad" style="margin-bottom:.7rem"><span class="al">+</span> Créée en 1919 par le Traité de Versailles à l'initiative du président américain Woodrow Wilson (ses «14 points»). Siège à Genève. Premier essai d'organisation internationale pour maintenir la paix collective.</div>
+<div class="st"><div class="stl">Faiblesses</div>
+<ol class="sp2">
+<li>Absences de grandes puissances (USA → jamais membres ET URSS → pas membres au début puis le devient et ensuite exclus)<div class="ad"><span class="al">+</span> Le Sénat américain refuse de ratifier le Traité de Versailles, privant la SDN de son principal promoteur et financeur.</div></li>
+<li>Pas d'armée propre<div class="ad"><span class="al">+</span> La SDN dépend entièrement de la bonne volonté des États membres — elle n'a aucun moyen de contrainte direct.</div></li>
+<li>Décisions à l'unanimité<div class="ad"><span class="al">+</span> Le vote à l'unanimité paralyse l'organisation : un seul État peut bloquer toute résolution.</div></li>
+<li>Échec face aux agressions (Allemagne Nazie)<div class="ad"><span class="al">+</span> La SDN ne réagit pas efficacement à l'invasion de la Mandchourie par le Japon (1931) ni à l'Éthiopie par l'Italie (1935). Elle est dissoute en 1946.</div></li>
+</ol></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">ONU</span><span class="ch">▾</span></div><div class="spb">
+<div class="ad" style="margin-bottom:.7rem"><span class="al">+</span> Fondée en 1945 (Charte de San Francisco). 51 membres à l'origine, aujourd'hui 193. Siège à New York. Comprend plusieurs organes clés : l'Assemblée Générale, le Conseil de Sécurité (5 membres permanents avec droit de veto), la CIJ, etc.</div>
+<div class="st"><div class="stl">Réussites</div>
+<ol class="sp2">
+<li>Grandes puissances (USA, URSS, Chine, etc.)</li>
+<li>Propres armées (casques bleus)<div class="ad"><span class="al">+</span> Les Casques bleus sont des soldats mis à disposition par les États membres : ils interviennent pour observer des cessez-le-feu, protéger des civils et stabiliser des zones de conflit.</div></li>
+<li>Intervention pour maintenir la paix (crise de Suez → nationalisation du canal de Suez + première guerre du Golfe → intervention de plusieurs pays pour mettre fin au conflit)</li>
+<li>Maintien du dialogue entre les états</li>
+</ol></div>
+<div class="st"><div class="stl">Faiblesses</div>
+<ol class="sp2">
+<li>Impuissance de l'organisation face aux grandes puissances (USA → deuxième guerre du Golfe)</li>
+<li>Droit de veto → bloque souvent les décisions<div class="ad"><span class="al">+</span> Les 5 membres permanents (USA, Russie, Chine, France, Royaume-Uni) peuvent bloquer toute résolution. Ce mécanisme, pensé pour garantir la cohésion des grandes puissances, est devenu un outil de paralysie politique.</div></li>
+<li>Incapacité à empêcher ou à arrêter certains génocides (Rwanda → Tutsis + Srebrenica)</li>
+</ol></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Moyen Orient</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Crise de Suez (1956)</div>
+<ul class="pts">
+<li>Nationalisation du canal de Suez → français + britannique = veulent garder leur contrôle économique + stratégique donc guerre envisagée<div class="ad"><span class="al">+</span> Le président égyptien Nasser nationalise le canal le 26 juillet 1956, principal passage commercial entre la Méditerranée et l'océan Indien, construit en grande partie avec des capitaux franco-britanniques.</div></li>
+<li>Donc intervention des casques bleus (réussite ONU) + pression USA pour éviter un affrontement direct</li>
+<li><span class="tg tr">Résultat</span> Affaiblissement des puissances européennes, canal de Suez = géré par l'Égypte, et USA + URSS → montée en puissance</li>
+</ul></div>
+<div class="st"><div class="stl">Guerre des 6 Jours (1967)</div>
+<ul class="pts">
+<li>Montées des tensions frontalières = fermeture du détroit de Tiran par l'Égypte</li>
+<li>Attaque préventive d'Israël contre l'Égypte, la Jordanie et la Syrie → victoire rapide en 6 jours</li>
+<li><span class="tg tr">Résultat</span> Expansion du territoire Israélien<div class="ad"><span class="al">+</span> Israël s'empare de la Cisjordanie, de Gaza, du Sinaï et du plateau du Golan. Ces territoires occupés sont au cœur du conflit israélo-palestinien jusqu'à aujourd'hui.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Guerre du Kippour (1973)</div>
+<ul class="pts">
+<li>Volonté arabe de récupérer les territoires perdus en 1967</li>
+<li>Attaque surprise sur Israël → Israël répond et prend l'avantage</li>
+<li>Intervention diplomatique des USA + URSS</li>
+<li><span class="tg tr">Résultat</span> Premier choc pétrolier<div class="ad"><span class="al">+</span> Les pays arabes de l'OPEP décrètent un embargo pétrolier contre les pays ayant soutenu Israël, provoquant une multiplication par 4 du prix du baril. C'est un tournant économique mondial majeur.</div></li>
+</ul></div>
+<div class="st"><div class="stl">OLP (Organisation de Libération de la Palestine)</div>
+<ul class="pts">
+<li>Par la suite, le conflit devient israélo-palestinien</li>
+<li>Israël = soutien des USA</li>
+<li>Lutte armée = seul moyen pour la libération de la Palestine<div class="ad"><span class="al">+</span> L'OLP, fondée en 1964 et dirigée par Yasser Arafat à partir de 1969, mène des opérations armées depuis la Jordanie puis le Liban. Elle est d'abord considérée comme une organisation terroriste par les pays occidentaux.</div></li>
+<li>Petit à petit l'OLP reconnaît le droit d'Israël à exister → MAIS après le Hamas arrive et souhaite détruire Israël<div class="ad"><span class="al">+</span> Le Hamas, fondé en 1987 lors de la première Intifada, refuse tout compromis avec Israël et rivalise avec l'OLP pour la représentation du peuple palestinien.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Accords d'Oslo (1993)</div>
+<ul class="pts">
+<li><span class="tg to">Objectif</span> Que Israël et Palestine coexistent<div class="ad"><span class="al">+</span> Signés à Washington entre Yitzhak Rabin et Yasser Arafat sous médiation américaine (Clinton). Ils prévoient une reconnaissance mutuelle et la création d'une Autorité palestinienne autonome en Cisjordanie et Gaza.</div></li>
+<li>Objectif pas atteint → tensions qui viennent par la suite</li>
+<li>ONU = défend la position de la création de deux états</li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Guerre du Golfe</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">1. Première guerre du Golfe (1990-1991) — <span style="color:#90e8a0">Réussite ONU</span></div>
+<ul class="pts">
+<li>Saddam Hussein envahit le Koweït parce qu'il les accuse de nuire à son économie en produisant trop de pétrole<div class="ad"><span class="al">+</span> L'Irak accuse également le Koweït de pomper illégalement du pétrole irakien dans le gisement de Rumaila. L'invasion a lieu le 2 août 1990.</div></li>
+<li>ONU condamne l'invasion = résultat → embargo économique + intervention militaire autorisée SI l'Irak ne part pas</li>
+<li><span class="tg tc">Conséquence</span> Coalition de plusieurs pays menée par les USA lance une opération «Tempête du Désert»<div class="ad"><span class="al">+</span> 34 pays participent à la coalition. L'opération dure 100 heures de combat terrestre (17 janvier - 28 février 1991). C'est la première grande guerre télévisée en direct.</div></li>
+</ul></div>
+<div class="st"><div class="stl">2. Deuxième guerre du Golfe (2003) — <span style="color:#ff9a9a">Échec ONU</span></div>
+<ul class="pts">
+<li>Envahissement de l'Irak par les USA (sans l'accord de l'ONU)</li>
+<li>Justification par George W. Bush = Irak détient des armes de destruction massives<div class="ad"><span class="al">+</span> Ces preuves, présentées par Colin Powell devant le Conseil de sécurité, s'avéreront infondées. La France et l'Allemagne s'y opposent fermement, créant une crise au sein de l'Occident.</div></li>
+<li>Effondrement du régime de Saddam Hussein en 2003</li>
+</ul></div>
+<div class="st"><div class="stl">Conséquences de cette guerre</div>
+<ul class="pts">
+<li>Manifestations aux USA (contre l'intervention)</li>
+<li>Faiblesse / échec de l'ONU face à la puissance des USA<div class="ad"><span class="al">+</span> La guerre d'Irak révèle les limites structurelles de l'ONU : une grande puissance peut agir unilatéralement sans conséquence réelle. Elle déstabilise durablement la région (montée de Daesh).</div></li>
+</ul></div>
+</div></div>
+</div>
+
+<!-- T2 -->
+<div class="tp" id="t1">
+<div class="tt">L'Environnement, Entre Exploitation et Protection, Un Enjeu Planétaire</div>
+<div class="ctrl"><button class="cb" onclick="ea(1)">Tout ouvrir</button><button class="cb" onclick="ca(1)">Tout fermer</button></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">La Forêt</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Moyen Âge (Xe siècle)</div>
+<ul class="pts">
+<li>Forêt = grignotée par les activités humaines → révolution agricole donc accroissement des rendements donc augmentation de la population (population européenne = x2 entre 950-1300). Donc → pénuries de bois</li>
+<li>1346 = Philippe IV de Valois → premier code forestier (peu d'influence)<div class="ad"><span class="al">+</span> Cette ordonnance tente d'encadrer l'usage de la forêt royale, mais son application reste très limitée : les seigneurs locaux continuent de déboiser à leur guise.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Au XVIIe siècle</div>
+<ul class="pts">
+<li>Sous Louis XIV → forêt = utilisée pour la construction de navires de guerre pour la marine royale + moulins</li>
+<li>Grande Ordonnance (1669) → Colbert = produire plus de bois et de meilleure qualité<div class="ad"><span class="al">+</span> C'est l'une des premières politiques forestières modernes en Europe : Colbert impose des coupes planifiées, la replantation, et des gardes forestiers royaux. L'objectif est avant tout stratégique (flotte maritime), mais l'effet est une vraie gestion durable.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Au XVIIIe et XIXe siècle</div>
+<ul class="pts">
+<li>Mort de Colbert → politique forestière = oubliée</li>
+<li>Forêt = grignotée</li>
+<li>1827 = code forestier Charles X</li>
+<li>Politique forestière reprend avec Napoléon III → objectif = freiner le déboisement des régions de montagne<div class="ad"><span class="al">+</span> Le reboisement des montagnes (Alpes, Pyrénées) vise à limiter les crues et les glissements de terrain. C'est une prise de conscience du lien entre forêt et risques naturels.</div></li>
+<li>Par la suite = surexploitation → recul des forêts</li>
+<li>Troisième République = politique de restauration</li>
+<li>Fin du XIXe = forêt cesse de décroître</li>
+</ul></div>
+<div class="st"><div class="stl">Depuis 1945</div>
+<ul class="pts">
+<li>1945 = création du fond forestier → valoriser, reboiser, fournir du bois pour la reconstruction (après guerre mondiale)</li>
+<li>Aujourd'hui forêt = gérée par des acteurs comme l'ONF<div class="ad"><span class="al">+</span> L'Office National des Forêts (ONF), créé en 1966, gère les forêts publiques françaises. Il assure l'exploitation économique du bois tout en préservant la biodiversité.</div></li>
+<li>Aujourd'hui → forêt = 3 fonctions :</li>
+</ul>
+<ol class="sp2"><li>Économique <span style="color:var(--muted);font-size:.82rem">→ production de bois, filière industrielle</span></li><li>Sociale <span style="color:var(--muted);font-size:.82rem">→ loisirs, randonnée, bien-être</span></li><li>Écologique <span style="color:var(--muted);font-size:.82rem">→ stockage de CO₂, biodiversité, régulation des eaux</span></li></ol>
+</div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Révolution Néolithique</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts"><li><span class="tg td">Définition</span> Sociétés humaines passent d'un mode de vie nomade de chasseurs-cueilleurs à un mode de vie sédentaire fondé sur l'agriculture et l'élevage</li></ul>
+<div class="st"><div class="stl">Origine</div>
+<ul class="pts">
+<li>Le climat change (recul des glaciers et le changement climatique)</li>
+<li>Les espèces chassées = plus rares<div class="ad"><span class="al">+</span> La fin de la dernière période glaciaire (vers -10 000) provoque une transformation des écosystèmes : certains grands gibiers disparaissent, forçant les sociétés à trouver d'autres modes de subsistance.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Durant la révolution</div>
+<ul class="pts">
+<li>-10 000 = début de révolution<div class="ad"><span class="al">+</span> Le «croissant fertile» (Mésopotamie, actuel Moyen-Orient) est l'un des premiers foyers de néolithisation, avec la domestication du blé, de l'orge et des moutons.</div></li>
+<li>Population = se sédentarisent dans des villages permanents</li>
+<li>Animaux domestiqués (chèvres)</li>
+<li>Homme = producteur → grâce à la maîtrise des arts du feu</li>
+</ul></div>
+<div class="st"><div class="stl">Après révolution</div>
+<ul class="pts">
+<li>Homme agit sur le milieu → transformation du milieu<div class="ad"><span class="al">+</span> Défrichement des forêts, irrigation, modification des cours d'eau : l'homme commence à remodeler son environnement à grande échelle. C'est le début de l'anthropisation.</div></li>
+<li>Niveau social = introduction de la propriété privée → terre = source d'inégalité</li>
+<li>Social = hiérarchisation → pas les mêmes savoirs et compétences</li>
+</ul></div>
+<div class="st"><div class="stl">Conclusion de révolution</div>
+<ul class="pts"><li>Population mondiale = 7 millions au début → 500 millions à la fin<div class="ad"><span class="al">+</span> L'agriculture permet de nourrir des populations bien plus denses qu'une économie de cueillette. Cette explosion démographique est la conséquence directe de la sédentarisation.</div></li></ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Révolution Industrielle</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts"><li><span class="tg td">Définition</span> Périodes de profonds changements économiques, techniques et sociaux qui transforment les modes de production et la société</li></ul>
+<div class="st"><div class="stl">Première Révolution Industrielle (fin XVIIIe - milieu XIXe)</div>
+<ul class="pts">
+<li>Royaume-Uni (pays berceau)<div class="ad"><span class="al">+</span> Le Royaume-Uni dispose d'abondantes réserves de charbon et de fer, d'un empire colonial fournissant des matières premières, et d'un système bancaire développé pour financer les investissements industriels.</div></li>
+<li>Source d'énergie = charbon de terre et machine à vapeur</li>
+<li>Début de mécanisation</li>
+<li>Naissance du monde ouvrier<div class="ad"><span class="al">+</span> Exode rural massif vers les villes industrielles (Manchester, Birmingham). Conditions de travail très dures : 14-16h par jour, travail des enfants, insalubrité. Naissance du mouvement ouvrier et des premières revendications sociales.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Deuxième Révolution Industrielle (fin XIXe - milieu XXe)</div>
+<ul class="pts">
+<li>États-Unis</li><li>Sources d'énergie = pétrole, électricité et gaz</li><li>Introduction de l'automobile</li>
+<li>Fordisme + Taylorisme<div class="ad"><span class="al">+</span> Le Taylorisme organise scientifiquement le travail en tâches répétitives et chronométrées. Le Fordisme y ajoute la chaîne de montage et des salaires suffisants pour que l'ouvrier devienne consommateur.</div></li>
+<li>Rivalités commerciales = impérialisme économique + colonisation</li>
+</ul></div>
+<div class="st"><div class="stl">Troisième Révolution Industrielle (fin XXe - début XXIe)</div>
+<ul class="pts"><li>États-Unis</li><li>Sources d'énergie = nucléaire, numérique et informatique</li><li>Guerres commerciales entre grande puissance (USA vs Russie)</li></ul></div>
+<div class="st"><div class="stl">Modification des relations hommes/milieu</div>
+<ol class="sp2">
+<li>Économique → pays peuvent se développer et produire de la croissance économique → exploitation des ressources renouvelables + non renouvelables MAIS tous les pays n'ont pas le même accès à tout cela DONC modification de la hiérarchisation des puissances</li>
+<li>Social → modification des modes de vie et les paysages</li>
+<li>Transition urbaine → urbanisation des populations = favorise la révolution des transports</li>
+</ol></div>
+<div class="st"><div class="stl">Conséquences environnementales</div>
+<ul class="pts">
+<li>Paysages = transformés par les usines, les voies ferrées et les fumées dans l'air → pollution de l'air et de l'eau</li>
+<li>Habitants des zones industrielles = subissent la pollution atmosphérique + de l'eau</li>
+<li>Problèmes de santé</li>
+<li>Ouvriers = travaillent dans des conditions très difficiles dans un environnement pollué</li>
+<li>Maladies pulmonaires<div class="ad"><span class="al">+</span> Le «Great Smog» de Londres en 1952 (brouillard de pollution) tue entre 4 000 et 12 000 personnes en quelques jours — symbole des ravages de l'industrialisation sans contrôle environnemental.</div></li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Depuis la fin du XIXe</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts">
+<li>Travaux d'Haussmann dans Paris = rendre la ville meilleure au niveau hygiène (ajout de jardins)<div class="ad"><span class="al">+</span> Le baron Haussmann, sous Napoléon III, transforme Paris entre 1853 et 1870 : grands boulevards, égouts, parcs (Bois de Boulogne, Bois de Vincennes). C'est une réponse aux épidémies de choléra liées à l'insalubrité urbaine.</div></li>
+<li>Prise de conscience au niveau environnemental = accélère pendant les années 1970<div class="ad"><span class="al">+</span> Première conférence des Nations Unies sur l'environnement à Stockholm (1972). Publication du rapport «Les Limites de la croissance» (Club de Rome, 1972). Naissance des partis écologistes.</div></li>
+<li>Mobilise des acteurs privés + publics</li>
+</ul>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Changement Climatique</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts">
+<li><span class="tg td">Définition</span> Climat = moyennes des données météorologiques relevées sur une période de 30 ans</li>
+<li>Premiers travaux sur le climat en France = XVIIIe → Réaumur</li>
+</ul>
+<div class="st"><div class="stl">Le Petit Optimum Médiéval (Xe - XIVe)</div>
+<ul class="pts"><li>Réchauffement climatique de l'an mil</li><li>Hausse des températures = favorables au défrichement des forêts et à l'expansion agraire</li><li>Permet aux Vikings d'arriver jusqu'au Groenland (recul des glaciers)</li><li>Explique l'essor de la population</li></ul></div>
+<div class="st"><div class="stl">Le Petit Âge Glaciaire (XVIe - XIXe)</div>
+<ul class="pts"><li>Période de froid</li><li>Série d'hivers longs</li><li>Inondations fréquentes, fluctuations des mers, tempêtes plus fréquentes sur les littoraux</li></ul></div>
+<div class="st"><div class="stl">Conséquences du Petit Âge Glaciaire</div>
+<ul class="pts"><li>Hausse des prix → mauvaises récoltes à cause de la météo</li><li>Famine → provoque forte mortalité</li><li>Climat = détermine les récoltes</li><li>Tentatives de stocker les ressources</li></ul></div>
+<div class="st"><div class="stl">Mauvaises récoltes (1787-1789)</div>
+<ul class="pts">
+<li>Enchaînement de catastrophes climatiques</li>
+<li><span class="tg tc">Conséquences</span> Hausse des prix — Révoltes → mené à la révolution française<div class="ad"><span class="al">+</span> L'hiver 1788 est exceptionnellement rigoureux, suivi d'une sécheresse estivale. Le prix du pain atteint 80 à 90% du salaire journalier d'un ouvrier. La famine populaire est un des déclencheurs directs de la prise de la Bastille (juillet 1789).</div></li>
+</ul></div>
+<div class="st"><div class="stl">Solutions</div>
+<ul class="pts"><li>Encadrement des prix</li><li>Cultivation de produits moins sensibles aux variations climatiques (création de greniers pour stocker les grains)</li></ul></div>
+<div class="st"><div class="stl">Réchauffement Climatique (depuis la fin du XIXe)</div>
+<ul class="pts">
+<li>Gaz à effets de serre (GES) = augmentent → activités humaines DONC réchauffement de la planète<div class="ad"><span class="al">+</span> Depuis la révolution industrielle, la concentration en CO₂ est passée d'environ 280 ppm à plus de 420 ppm aujourd'hui — du jamais vu en 800 000 ans.</div></li>
+<li><span class="tg tc">Conséquences</span></li>
+</ul>
+<ol class="sp2"><li>Montée des températures</li><li>Augmentation du niveau des océans → inondations des zones littorales</li><li>Augmentation des précipitations DONC inondations</li><li>Acidification des océans</li></ol>
+<ul class="pts" style="margin-top:.5rem">
+<li>ONU = rôle essentiel → création de différentes structures (GIEC en 1992)<div class="ad"><span class="al">+</span> Le GIEC rassemble des milliers de scientifiques du monde entier pour synthétiser les recherches sur le climat. Ses rapports font autorité et guident les politiques internationales.</div></li>
+<li>COP 21 = 2015 → lutter contre réchauffement climatique<div class="ad"><span class="al">+</span> L'Accord de Paris (COP21) fixe l'objectif de limiter le réchauffement à 1,5°C par rapport à l'ère préindustrielle. 196 États l'ont signé, mais les engagements nationaux restent insuffisants selon le GIEC.</div></li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Aux USA</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts">
+<li>Territoires = conquis et valorisés au XIXe</li>
+<li>Exploitation des ressources dès les années 1870/1880 → construction d'un réseau ferroviaire pour relier les extrémités du pays (est - ouest)</li>
+<li>USA devient la première puissance agricole</li>
+<li>Mais il y a des limites → région du centre = dust bowl (bassin de poussière) → terres = inexploitables<div class="ad"><span class="al">+</span> Le Dust Bowl (années 1930) résulte de la surexploitation agricole des Grandes Plaines. Des centaines de milliers de fermiers («Okies») fuient vers la Californie — immortalisés par Steinbeck dans «Les Raisins de la Colère».</div></li>
+<li>Création parc national → Yellowstone 1872<div class="ad"><span class="al">+</span> Yellowstone est le premier parc national au monde. Ce modèle américain de protection de la nature sera ensuite adopté par la plupart des pays. Il reflète l'idée que certains espaces doivent être préservés de toute exploitation humaine.</div></li>
+<li>Aujourd'hui = 52 parcs nationaux</li>
+<li>En fonction du président le point de vue sur l'environnement des USA varie (Trump et Obama)<div class="ad"><span class="al">+</span> Obama réintègre les USA dans l'Accord de Paris et développe les énergies renouvelables. Trump s'en retire (2017) et relance l'exploitation du charbon. Biden réintègre l'accord en 2021 dès son premier jour de mandat.</div></li>
+<li>Acteurs locaux = plus investis → État de Washington veut limiter les GES, État de Californie veut 100% d'électricité renouvelable en 2045, Pittsburgh → réduction de 50% des émissions</li>
+<li>USA quittent plusieurs accords (Kyoto + Paris) → en fonction du président</li>
+</ul>
+</div></div>
+</div>
+
+<!-- T3 -->
+<div class="tp" id="t2">
+<div class="tt">Histoire et Mémoire</div>
+<div class="ctrl"><button class="cb" onclick="ea(2)">Tout ouvrir</button><button class="cb" onclick="ca(2)">Tout fermer</button></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Première Guerre Mondiale</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Question de la Responsabilité</div>
+<ul class="pts">
+<li>Au début → chaque pays rejette la faute sur l'autre = idée de non responsabilité</li>
+<li>France accuse l'Allemagne</li>
+<li>À la fin du conflit = Allemagne responsable → Traité de Versailles → très lourdes conséquences<div class="ad"><span class="al">+</span> L'article 231 («clause de culpabilité de guerre») contraint l'Allemagne à assumer seule la responsabilité du conflit. Les réparations écrasent l'économie allemande et nourrissent le ressentiment nationaliste qui favorisera la montée du nazisme.</div></li>
+<li>Allemagne se perçoit comme victime d'une injustice → les quatre pays vainqueurs souhaitent la mort du pays</li>
+<li><span class="tg tc">Conclusion</span> Allemagne = responsable MAIS → mémoire officielle = «l'autre est responsable»</li>
+<li>Jules Isaac = «responsabilité partagée» → PAS SEULEMENT l'Allemagne mais aussi l'Autriche-Hongrie (même si Allemagne = rôle majeur)</li>
+<li>Fritz Fischer = responsabilité Allemande → dirigeants Allemands veulent la guerre pour devenir une grande puissance MAIS travail de recherche influencé par la seconde guerre mondiale DONC l'histoire dépend de l'époque et du point de vue<div class="ad"><span class="al">+</span> Fischer publie «L'Allemagne et les Buts de guerre» en 1961. Sa thèse provoque un scandale en Allemagne car elle montre que ses dirigeants ont délibérément cherché la guerre.</div></li>
+</ul></div>
+<div class="st"><div class="stl">La Mémoire de la Guerre — Années 1950/1960</div>
+<ul class="pts">
+<li>Histoire du conflit = sociale ET se penche sur le vécu des combattants</li>
+<li>Archives = ouvertes + poilus veulent témoigner</li>
+<li>Mémoire individuelle = sources précieuses pour construire la mémoire<div class="ad"><span class="al">+</span> Les témoignages des «poilus» permettent de reconstruire la réalité des tranchées. Cette histoire «par le bas» renouvelle profondément l'historiographie du conflit.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Depuis années 1980</div>
+<ul class="pts">
+<li>Recherches + travaux d'historiens = se développent</li>
+<li>George L. Mosse → définit la brutalisation (1999) = violence extrême s'enracine dans les sociétés entre les deux guerres → favorise la naissance et la montée en puissance des régimes totalitaires</li>
+</ul></div>
+<div class="st"><div class="stl">Aujourd'hui</div>
+<ul class="pts"><li>Responsabilité = partagée entre les pays européens → enchaînements de décisions mal maîtrisées</li></ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Guerre d'Algérie (1954-1962)</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Le Conflit</div>
+<ul class="pts">
+<li>1954 = création du FLN (Front de Libération Nationale) par des nationalistes Algériens<div class="ad"><span class="al">+</span> Le FLN lance ses premières attaques dans la nuit du 1er novembre 1954 («Toussaint Rouge»). La France refuse d'abord de parler de «guerre», préférant le terme «opérations de maintien de l'ordre».</div></li>
+<li>Attentats visant les pieds-noirs (par le FLN)</li>
+<li>Guerre touche également la métropole → manifestation</li>
+<li>1962 = Accords d'Évian → donne l'indépendance à l'Algérie</li>
+<li>800 000 pieds-noirs arrivent en France + harkis = abandonnés par la France et massacrés par le FLN<div class="ad"><span class="al">+</span> Les harkis sont des Algériens qui ont servi dans l'armée française. Entre 50 000 et 150 000 seraient massacrés par le FLN. Ceux qui fuient en France vivent dans des camps de transit dans des conditions dégradantes.</div></li>
+<li>Bilan humain = enjeu politique et mémoriel</li>
+<li>Historiens essaient de trouver la véracité des chiffres → débat encore ouvert aujourd'hui</li>
+</ul></div>
+<div class="st"><div class="stl">Différentes Mémoires — Français</div>
+<ul class="pts">
+<li>Les autorités veulent oublier le conflit → violences très importantes (torture)<div class="ad"><span class="al">+</span> Le recours à la torture par l'armée française (notamment pendant la Bataille d'Alger, 1957) est longtemps occulté. Il faudra attendre les années 2000 pour que des généraux reconnaissent publiquement ces pratiques.</div></li>
+<li>Oublier le traumatisme de 2 millions de soldats + oublier la défaite militaire</li>
+<li>Des films sortent avec objectifs de libérer la mémoire</li>
+<li>Depuis les années 1980/1990 = différents groupes mémoriels se manifestent → anciens combattants témoignent + enfants de Harkis</li>
+<li>Enfants de Harkis dénoncent les conditions de vie → attribution de logements spécifiques + soumis à une période de transition à leur arrivée en France</li>
+<li>De plus en plus d'ouvrages sortent + témoignages de militaires français</li>
+<li>1983 = conflit est enseigné</li>
+<li>2002 = mémorial aux soldats français + harkis</li>
+</ul></div>
+<div class="st"><div class="stl">Différentes Mémoires — Algériens</div>
+<ul class="pts">
+<li>Mémoire imposée par le FLN dès la fin du conflit</li>
+<li>Fête nationale «fête de la révolution»<div class="ad"><span class="al">+</span> En Algérie, la mémoire officielle est celle d'une lutte héroïque du peuple contre le colonisateur. Cette mémoire unique, contrôlée par l'État, laisse peu de place aux mémoires des harkis ou des pieds-noirs algériens.</div></li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Justice</span><span class="ch">▾</span></div><div class="spb">
+<ul class="pts">
+<li>La Haye (Pays-Bas) = capitale de la justice internationale</li>
+<li>1946 = Cour Internationale de Justice (CIJ)<div class="ad"><span class="al">+</span> La CIJ règle les différends entre États (pas les individus). Elle est distincte de la CPI qui, elle, juge les individus pour crimes graves.</div></li>
+<li>3 types de crimes : Guerre — Génocide — Humanité</li>
+<li>Premiers procès internationaux = Tokyo + Nuremberg → juger les criminels Nazis + Japonais<div class="ad"><span class="al">+</span> Le procès de Nuremberg (1945-1946) est une révolution juridique : pour la première fois, des dirigeants d'État sont jugés à titre individuel. Il pose le principe qu'«obéir aux ordres» ne peut constituer une défense absolue.</div></li>
+<li>La Guerre Froide met la justice internationale entre parenthèses → crimes commis par les vainqueurs de la deuxième guerre mondiale (des deux côtés → USA + URSS)</li>
+<li>Après Guerre Froide → relations internationales = réorganisées</li>
+</ul>
+<div class="st"><div class="stl">Cour Pénale Internationale</div>
+<ul class="pts"><li>1998 = Cour Pénale Internationale (CPI) → 125 états MAIS Russie, USA, Chine n'en font pas partie (Faiblesse)</li><li><span class="tg tf">Limites</span></li></ul>
+<ol class="sp2"><li>Pas de force de police DONC dépend des États</li><li>Certains pays = absent (USA, Russie, Chine)</li><li>Procédures = longues + coûteuses</li></ol>
+</div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Génocide des Tutsis au Rwanda (1994-1995)</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Contexte</div>
+<ul class="pts">
+<li>Opposition ancienne entre les Tutsis et les Hutus</li>
+<li>Après la première guerre mondiale la Belgique impose les Tutsis à diriger le pays<div class="ad"><span class="al">+</span> La Belgique introduit des cartes d'identité ethniques mentionnant «Hutu», «Tutsi» ou «Twa», institutionnalisant une hiérarchie raciale qui cristallise des différences jusque-là plus fluides.</div></li>
+<li>Années 1960 = les Tutsis réclament l'indépendance du pays DONC la Belgique s'appuie alors sur les Hutus</li>
+<li>Des Tutsis s'exilent → 1963 = 1er massacre de Tutsis</li>
+<li>1990 = début de guerre civile (Tutsis vs Hutus)</li>
+<li>1994 = début du génocide des Tutsis → les Hutus massacrent les Tutsis pendant 3 mois<div class="ad"><span class="al">+</span> Déclencheur : l'attentat contre l'avion du président Habyarimana (6 avril 1994). En 100 jours, entre 500 000 et 800 000 Tutsis sont tués. La radio «Mille Collines» joue un rôle majeur dans l'incitation à la haine.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Juger les Coupables — Tribunaux Gacaca</div>
+<ul class="pts"><li>Tribunaux locaux avec des juges citoyens + participations des citoyens → objectif = rendre justice, établir la vérité</li><li><span class="tg tf">Limites</span> Tous les coupables ne sont pas jugés</li></ul></div>
+<div class="st"><div class="stl">Tribunal Pénal International pour le Rwanda (TPIR)</div>
+<ul class="pts"><li>1994 = création par l'ONU</li><li>Juge les responsables des crimes</li><li>Grande avancée dans le développement de la justice pénale internationale</li><li>Prépare en partie la création de la Cour Pénale Internationale (CPI → 1998)</li></ul></div>
+<div class="st"><div class="stl">Processus Mémoriel Aujourd'hui</div>
+<ul class="pts"><li>Créé grâce à des commémorations, les témoignages des survivants, le travail des historiens = favorise le souvenir des victimes, la transmission aux jeunes générations + la reconstruction du pays<div class="ad"><span class="al">+</span> Le mémorial de Kigali, ouvert en 2004, accueille les restes de plus de 250 000 victimes. La France a reconnu en 2021 avoir une «responsabilité accablante» dans le génocide.</div></li></ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Crime de Masse → L'Ex Yougoslavie</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Contexte</div>
+<ul class="pts">
+<li>Création en 1918 → composée de 6 républiques (Serbie, Bosnie-Herzégovine, Croatie…) → capitale fédérale = Belgrade ET pouvoir central = détenu par les Serbes</li>
+<li>Plusieurs religions DONC tensions<div class="ad"><span class="al">+</span> Orthodoxes (Serbes), Catholiques (Croates) et Musulmans (Bosniaques) cohabitent. Le maréchal Tito maintient l'unité par l'autoritarisme et la doctrine «Fraternité et Unité».</div></li>
+<li>1980 = mort de Tito DONC les Serbes veulent dominer les autres</li>
+<li>1991 = implosion de l'URSS</li>
+<li>→ Plusieurs guerres pour proclamer leur indépendance → Croatie = indépendante en 1991</li>
+<li>1992 = indépendance de la Bosnie</li>
+</ul></div>
+<div class="st"><div class="stl">Guerre Civile (1992-1995)</div>
+<ul class="pts">
+<li>Tensions entre les Serbes et la Bosnie = guerre civile en 1992 → chaque communauté rejette la responsabilité sur l'autre</li>
+<li>Intervention des casques bleus (ONU) en 1992 → échec = n'arrivent pas à amener la paix</li>
+<li>Violences de masse = caractérisées de génocide après le massacre de Srebrenica<div class="ad"><span class="al">+</span> À Srebrenica (juillet 1995), les forces serbes de Ratko Mladic massacrent environ 8 000 hommes et garçons bosniaques musulmans sous le regard impuissant des Casques bleus. C'est le pire massacre en Europe depuis 1945. La ville était pourtant déclarée «zone de sécurité» par l'ONU.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Tribunal Pénal International pour l'ex Yougoslavie (TPIY)</div>
+<ul class="pts"><li>1993 = création par l'ONU</li><li>Juger et sanctionner les responsables des massacres</li><li>Installé aux Pays-Bas, à La Haye</li></ul></div>
+<div class="st"><div class="stl">Réussites du TPIY</div>
+<ul class="pts">
+<li>Prépare la création de la CPI</li>
+<li>Procès Mladic = montre que les plus hauts responsables peuvent être condamnés<div class="ad"><span class="al">+</span> Ratko Mladic est arrêté en 2011 après 16 ans de cavale. Condamné en 2017 pour génocide, crimes contre l'humanité et crimes de guerre.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Difficultés du TPIY</div>
+<ul class="pts"><li>Impuissance de l'ONU à protéger les civils</li><li>Certains responsables ont échappé à la justice</li><li>Longueur des procès + coût</li></ul></div>
+<div class="st"><div class="stl">Mémoire d'Aujourd'hui</div>
+<ul class="pts"><li>Deux visions opposées :</li></ul>
+<ol class="sp2"><li>Une partie des Serbes → refuse la qualification de génocide</li><li>Les acteurs internationaux → reconnaissent le génocide</li></ol>
+<ul class="pts" style="margin-top:.4rem"><li>Mémoriaux mis en place</li></ul>
+</div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Génocide des Juifs et des Tsiganes</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Génocide Juifs</div>
+<ul class="pts"><li>Au début → la RFA = favorable à laisser le passé au passé</li><li>Fin des années 1950 = premier procès</li><li>1962 = procès → étudié dans les écoles en RFA</li><li>Années 1960 = travaux des historiens</li></ul></div>
+<div class="st"><div class="stl">Limites des procès</div>
+<ul class="pts">
+<li>Preuves = détruites lors de la défaite<div class="ad"><span class="al">+</span> Les nazis ont systématiquement brûlé des archives et détruit les installations des camps dans les derniers mois de la guerre pour effacer les traces de leurs crimes.</div></li>
+<li>Les accusés se cachent<div class="ad"><span class="al">+</span> Des centaines de criminels nazis fuient en Amérique latine via des réseaux clandestins («filières des rats»). Adolf Eichmann, organisateur de la Solution finale, est capturé en Argentine en 1960 par le Mossad israélien.</div></li>
+<li>Les peines sont trop légères</li>
+</ul></div>
+<div class="st"><div class="stl">Début de mémoire</div>
+<ul class="pts">
+<li>Début des années 1960 = procès Eichmann → provoque le réveil de la mémoire juive<div class="ad"><span class="al">+</span> Le procès Eichmann à Jérusalem (1961) est retransmis à la télévision dans 37 pays. Hannah Arendt y assiste et forge le concept de «banalité du mal» : Eichmann n'est pas un monstre mais un fonctionnaire obéissant aux ordres sans réfléchir moralement.</div></li>
+<li>Procès = déroulé en Israël → entièrement filmé</li>
+<li>Création de mémoriels par la suite → notamment le mémorial pour la Shoah en Israël (1953)<div class="ad"><span class="al">+</span> Yad Vashem, à Jérusalem, honore aussi les «Justes parmi les Nations» — non-Juifs ayant risqué leur vie pour sauver des Juifs.</div></li>
+</ul></div>
+<div class="st"><div class="stl">En France</div>
+<ul class="pts">
+<li>Après la guerre = mémoire oubliée<div class="ad"><span class="al">+</span> Le «mythe résistancialiste» de De Gaulle présente la France comme massivement résistante. La collaboration du régime de Vichy et la participation de policiers français à la rafle du Vél d'Hiv (1942) sont longtemps minimisées.</div></li>
+<li>Fin des années 1960 → avancées mémorielles</li>
+<li>Petit à petit = ouvrages sortent pour établir la mémoire</li>
+<li>Aujourd'hui = mémoire acquise</li>
+</ul></div>
+<div class="st"><div class="stl">Génocide Tsiganes</div>
+<ul class="pts"><li>Premier mémorial = 1956 en Pologne</li><li>1982 = RFA reconnaît le génocide</li><li>2012 = premier mémorial en Allemagne</li><li>2011 = Union Européenne reconnaît le génocide</li></ul></div>
+<div class="st"><div class="stl">Contraintes ayant limitées la reconnaissance du génocide</div>
+<ul class="pts">
+<li>Un long silence après la guerre</li>
+<li>Manque de témoignages<div class="ad"><span class="al">+</span> La tradition orale des Roms et Sintis, ainsi que leur fort taux d'analphabétisme à l'époque, ont limité les traces écrites. De plus, peu ont été consultés lors des procès de Nuremberg.</div></li>
+<li>Les gens «s'occupaient» de rétablir la mémoire juive</li>
+</ul></div>
+<div class="st"><div class="stl">Moyens utilisés pour transmettre la mémoire</div>
+<ul class="pts">
+<li>Recherches + travaux des historiens</li>
+<li>Témoignages</li>
+<li>L'art<div class="ad"><span class="al">+</span> Le film «La Liste de Schindler» (Spielberg, 1993) ou «La Vie est belle» (Benigni, 1997) ont joué un rôle majeur dans la transmission de la mémoire de la Shoah auprès du grand public mondial.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Mémoire</div>
+<ul class="pts"><li>Auschwitz → lieu où le génocide est commis + lieu de mémoire aujourd'hui (juif)</li><li>Mémoriaux = multipliés dans les pays européens (juif et tsiganes)</li></ul></div>
+<div class="st"><div class="stl">Mais des critiques</div>
+<ul class="pts"><li>Lieux de mémoire = naissance du tourisme → sur-fréquentation + visiteurs ne respectent pas le passé et les souffrances vécues dans ces lieux<div class="ad"><span class="al">+</span> Auschwitz accueille plus de 2 millions de visiteurs par an. Des incidents récurrents (selfies inappropriés, comportements irrespectueux) posent la question de la frontière entre mémoire et consommation touristique.</div></li></ul></div>
+</div></div>
+</div>
+
+<!-- T4 -->
+<div class="tp" id="t3">
+<div class="tt">De Nouveaux Espaces de Conquêtes</div>
+<div class="ctrl"><button class="cb" onclick="ea(3)">Tout ouvrir</button><button class="cb" onclick="ca(3)">Tout fermer</button></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Espace</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Contexte</div>
+<ul class="pts">
+<li>Fin de la seconde guerre mondiale → pays vainqueurs veulent récupérer le matériel et les ingénieurs allemands ET les V2<div class="ad"><span class="al">+</span> Les V2 sont les premiers missiles balistiques opérationnels, développés par les nazis à Peenemünde. L'opération américaine de récupération s'appelle «Opération Paperclip».</div></li>
+<li>USA → récupère Von Braun + 14 tonnes de documents<div class="ad"><span class="al">+</span> Wernher von Braun, ancien ingénieur SS, devient le père du programme spatial américain. Il conçoit la fusée Saturn V qui enverra Apollo 11 sur la Lune.</div></li>
+<li>URSS → récupère également du matériel et des documents MAIS moins</li>
+<li>À la fin = seulement 2 pays peuvent financer et développer des fusées = USA + URSS</li>
+</ul></div>
+<div class="st"><div class="stl">Durant la Guerre Froide — Au début (URSS)</div>
+<ul class="pts">
+<li>URSS = prend l'avantage</li>
+<li>1957 = premier satellite envoyé dans l'espace (Spoutnik 1) + premier être vivant dans l'espace (chien → Laïka)<div class="ad"><span class="al">+</span> Le lancement de Spoutnik 1 (4 octobre 1957) provoque une onde de choc aux USA : si l'URSS peut mettre un satellite en orbite, elle peut aussi larguer une bombe atomique sur le territoire américain. C'est le déclencheur de la «course à l'espace».</div></li>
+<li>1961 = premier homme mis en orbite (Youri Gagarine)</li>
+</ul></div>
+<div class="st"><div class="stl">Durant la Guerre Froide — À la fin (USA)</div>
+<ul class="pts">
+<li>Plusieurs échecs pendant que l'URSS réussit (au début)</li>
+<li>1958 création de la NASA</li>
+<li>Programme Apollo lancé par le président Kennedy → objectif = emmener un homme sur la lune<div class="ad"><span class="al">+</span> Discours de Kennedy devant le Congrès (1961) : «Nous choisissons d'aller sur la Lune, non parce que c'est facile, mais parce que c'est difficile.» Le programme mobilise 400 000 personnes.</div></li>
+<li>À partir de 1966 = USA prennent le devant</li>
+<li>1967 = Traité de l'espace<div class="ad"><span class="al">+</span> Le Traité de l'Espace interdit l'appropriation nationale de l'espace et des corps célestes, et interdit d'y déployer des armes nucléaires. Il reste le texte fondateur du droit spatial international.</div></li>
+<li>1969 = Apollo 11 envoyé → Neil Armstrong devient le premier homme à marcher sur la lune</li>
+<li>L'espace se militarise par la suite<div class="ad"><span class="al">+</span> Satellites espions, satellites de communication militaire, missiles anti-satellites (ASAT) : l'espace devient un enjeu stratégique et militaire, prolongement de la compétition de puissance terrestre.</div></li>
+</ul></div>
+<div class="st"><div class="stl">La conquête spatiale aujourd'hui</div>
+<ol class="sp2">
+<li>ESA — Concurrence plus importante aujourd'hui — coopération spatiale entre les pays européens — ESA lance le programme Ariane dans les années 1970 — ESA = deuxième budget mondial<div class="ad"><span class="al">+</span> La fusée Ariane (aujourd'hui Ariane 6) symbolise l'autonomie spatiale de l'Europe face aux États-Unis et à la Russie.</div></li>
+<li>Pays Émergents — Utilisation de la conquête de l'espace pour renforcer leur puissance — Chine = présence réelle depuis le XXIe siècle — Inde + Corée du Nord</li>
+<li>Acteurs Privés — Space X — Blue Origin<div class="ad"><span class="al">+</span> SpaceX (Elon Musk) révolutionne le secteur en développant des fusées réutilisables (Falcon 9), réduisant drastiquement les coûts de lancement. Il remet en cause le monopole étatique sur l'accès à l'espace.</div></li>
+</ol></div>
+<div class="st"><div class="stl">Enjeux Multiples</div>
+<ol class="sp2"><li>Exploration → Mars</li><li>Avancées scientifiques</li><li>Réseaux de communication</li><li>Affirmation de puissance</li></ol></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Mers et Océans</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Contexte</div>
+<ul class="pts">
+<li>Puissance d'un état dépend de sa maîtrise des mers → ex Royaume-Uni de la période coloniale jusqu'aux guerres mondiales<div class="ad"><span class="al">+</span> L'amiral américain Alfred Mahan théorise dès 1890 que la puissance maritime est la clé de la domination mondiale — thèse qui inspire les grandes puissances navales du XXe siècle.</div></li>
+<li>Océans = lieu d'affrontement durant la guerre DONC affirmation de puissance</li>
+<li>Guerre Froide → accentuée la territorialisation</li>
+</ul></div>
+<div class="st"><div class="stl">Maritimisation</div>
+<ul class="pts"><li>Porte-avions = éléments clés des groupes aéronavales → ex : le Charles de Gaulle<div class="ad"><span class="al">+</span> Un groupe aéronaval rassemble un porte-avions, des frégates, des sous-marins et des bâtiments de soutien. Il représente une puissance de projection militaire autonome, capable d'intervenir à l'autre bout du monde sans base terrestre.</div></li></ul></div>
+<div class="st"><div class="stl">Puissances</div>
+<ul class="pts">
+<li>USA = restent la première puissance maritime militaire → présents sur toutes les mers et océans</li>
+<li>Chine = deuxième</li>
+<li>Russie = troisième → tourne autour de la route du Nord et de la mer Noire</li>
+<li>Puissances secondaires = France, Royaume-Uni, Japon → ont une autonomie MAIS moyens limités</li>
+<li>Pays émergents = se lancent dans la conquête de la mer → moyen d'étoffer leur puissance → ex : Inde, aujourd'hui septième puissance maritime</li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Coopérations dans l'Espace</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">ISS — Les débuts</div>
+<ul class="pts">
+<li>NASA dans les années 1960-1970 qui est à l'origine du projet</li>
+<li><span class="tg to">Objectif</span> Station spatiale dédiée à l'observation de la Terre + système solaire + laboratoire de recherche</li>
+<li>1998 = début de la création de l'ISS</li>
+<li>Plusieurs difficultés au début → ex : accident de la navette Columbia (2003) + problème de budget<div class="ad"><span class="al">+</span> La navette Columbia se désintègre lors de son entrée dans l'atmosphère le 1er février 2003 (7 astronautes morts). C'est le deuxième accident mortel de la NASA après Challenger (1986).</div></li>
+</ul></div>
+<div class="st"><div class="stl">Aujourd'hui — Réussites</div>
+<ul class="pts">
+<li>Réunit USA, Russie, Japon, Canada, pays de la ESA</li>
+<li>Recherches scientifiques</li>
+<li>Symbole de coopération internationale<div class="ad"><span class="al">+</span> Même lors des tensions géopolitiques maximales (guerre en Ukraine), la coopération sur l'ISS a longtemps été préservée, montrant que l'espace peut rester un espace de dialogue.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Aujourd'hui — Limites</div>
+<ul class="pts">
+<li>Coût très élevé<div class="ad"><span class="al">+</span> L'ISS est l'objet le plus coûteux jamais construit par l'humanité : environ 150 milliards de dollars. Son déorbitâge est prévu vers 2030.</div></li>
+<li>Concurrence de nouveaux acteurs → SpaceX</li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Rivalités dans les Mers et Océans</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Espaces de Ressources Majeurs</div>
+<ul class="pts">
+<li>Ressources alimentaires = pêche</li>
+<li>Ressources énergétiques = pétroles, gaz</li>
+<li>Commerce mondial = routes maritimes<div class="ad"><span class="al">+</span> Environ 90% du commerce mondial transite par la mer. Les «choke points» comme le détroit d'Ormuz, le canal de Suez ou le détroit de Malacca sont des enjeux géopolitiques majeurs.</div></li>
+<li>Enjeux stratégiques = contrôles des territoires (ZEE)</li>
+<li>Ressources minérales = métaux, minerais</li>
+</ul></div>
+<div class="st"><div class="stl">Contrôles / Territoires</div>
+<ul class="pts"><li>Jusqu'au milieu du XXe siècle → liberté des mers</li><li>Exploitation des hydrocarbures + pêche = question de l'appropriation des mers</li></ul></div>
+<div class="st"><div class="stl">Convention de Montego Bay (1982)</div>
+<ul class="pts">
+<li>Délimite les espaces d'appropriation juridique pour les états tout en conservant le principe de liberté de la mer</li>
+<li>Limite des ZEE = fixée à 200 miles du rivage DONC l'état riverain possède l'exclusivité d'exploitation des ressources<div class="ad"><span class="al">+</span> La France possède la deuxième ZEE mondiale (11,7 millions de km²) grâce à ses territoires d'Outre-mer répartis dans tous les océans.</div></li>
+</ul></div>
+<div class="st"><div class="stl">De nombreuses rivalités à l'échelle mondiale</div>
+<ul class="pts">
+<li>Aujourd'hui = 70-80 litiges sur les océans</li>
+<li>Ce sont les ZEE qui posent problème</li>
+<li>Mer de Chine méridionale → rivalités entre les états autour<div class="ad"><span class="al">+</span> La Chine revendique 90% de la mer de Chine méridionale via la «ligne en neuf traits». Elle y construit des îles artificielles dotées de bases militaires. Le tribunal de La Haye a invalidé ces revendications en 2016, mais la Chine refuse de reconnaître la décision.</div></li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">Coopérations dans les Mers et Océans</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Volonté de préservation des mers et des océans</div>
+<ul class="pts">
+<li>40% touchée par les activités humaines</li>
+<li>Coraux meurent car la température augmente<div class="ad"><span class="al">+</span> Le blanchissement des coraux est causé par le stress thermique. La Grande Barrière de Corail (Australie) a subi des épisodes massifs de blanchissement répétés.</div></li>
+<li>4× plus de poisson pêché qu'en 1950</li>
+<li><span class="tg to">Objectif</span> Protéger certaines zones + protéger les ressources naturelles<div class="ad"><span class="al">+</span> L'accord «Haute mer» de l'ONU (2023) vise à protéger 30% des océans d'ici 2030, créant un cadre juridique pour les zones marines protégées en dehors des ZEE nationales.</div></li>
+<li>ONG comme Greenpeace prennent action pour protéger ces espaces</li>
+</ul></div>
+</div></div>
+
+<div class="sp"><div class="sph" onclick="tog(this)"><span class="spt">La Chine, Conquête de l'Espace, des Mers et des Océans</span><span class="ch">▾</span></div><div class="spb">
+<div class="st"><div class="stl">Contexte</div>
+<ul class="pts">
+<li>Fin des années 1970 = la Chine se donne les moyens de devenir une grande puissance mondiale<div class="ad"><span class="al">+</span> Les réformes de Deng Xiaoping ouvrent l'économie chinoise : zones économiques spéciales, investissements étrangers, privatisations partielles. La Chine connaît une croissance économique sans précédent historique.</div></li>
+<li>Aujourd'hui = deuxième puissance mondiale et la première puissance industrielle mondiale</li>
+</ul></div>
+<div class="st"><div class="stl">Dans l'Espace</div>
+<ul class="pts">
+<li>1970 = lancement du premier satellite chinois par une fusée chinoise</li>
+<li>Deuxième budget spatial mondial</li>
+<li>Fournit un effort important de recherche/développement</li>
+<li><span class="tg to">Objectif</span> Devenir la première puissance spatiale en 2030 + exploration de la lune et de Mars + base lunaire en 2030<div class="ad"><span class="al">+</span> La Chine a posé un rover sur la face cachée de la Lune (Chang'e 4, 2019) et sur Mars (Zhurong, 2021). Sa station spatiale Tiangong est opérationnelle depuis 2022, en alternative à l'ISS.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Enjeux Multiples</div>
+<ul class="pts"><li>Techniques et technologiques</li><li>Scientifiques</li><li>Économiques</li><li>Géopolitiques</li></ul></div>
+<div class="st"><div class="stl">Les Mers et Océans</div>
+<ul class="pts">
+<li>Maritimisation croissante = 7 des plus grands ports du monde sont chinois</li>
+<li>Plus de la moitié de la richesse se concentre sur les littoraux</li>
+<li>Elle recherche la même puissance que les USA</li>
+<li>Mer de Chine autour de Taïwan = bloquée par l'influence des USA (directe + indirecte)<div class="ad"><span class="al">+</span> Les USA maintiennent des patrouilles militaires dans le détroit de Taïwan et vendent des armes à l'île. Cette présence constitue la principale zone de tension militaire entre les deux puissances.</div></li>
+</ul></div>
+<div class="st"><div class="stl">Nouvelles Routes de la Soie</div>
+<ul class="pts"><li>Relie la Chine à l'Europe, l'Asie et à l'Afrique<div class="ad"><span class="al">+</span> Lancées en 2013 par Xi Jinping (Belt and Road Initiative), elles couvrent plus de 140 pays et représentent des milliers de milliards de dollars d'investissements en infrastructures (ports, routes, chemins de fer, pipelines).</div></li></ul></div>
+<div class="st"><div class="stl">Objectifs</div>
+<ol class="sp2"><li>Développer le commerce international</li><li>Faciliter les exportations chinoises</li><li>Renforcer l'influence économique et politique</li><li>Améliorer les échanges pour les pays concernés</li></ol></div>
+<div class="st"><div class="stl">Intérêts</div>
+<ol class="sp2"><li>Croissance économique pour les pays concernés</li><li>Désenclavement de certaines régions</li><li>Créations d'emplois et développement des infrastructures</li></ol></div>
+<div class="st"><div class="stl">Limites</div>
+<ol class="sp2">
+<li>Risques d'endettements des pays participants<div class="ad"><span class="al">+</span> La «diplomatie du piège de la dette» : des pays comme la Zambie ou le Sri Lanka, incapables de rembourser les prêts chinois, se voient contraints de céder des actifs stratégiques (ports, mines) à la Chine.</div></li>
+<li>Impacts environnementaux</li>
+<li>Déséquilibre des relations aux profits de la Chine</li>
+</ol></div>
+</div></div>
+</div>
+
+</main>
+<button id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+const P=document.querySelectorAll('.tp'),T=document.querySelectorAll('.tb');
+function show(i){P.forEach((p,j)=>p.classList.toggle('active',j===i));T.forEach((t,j)=>t.classList.toggle('active',j===i));window.scrollTo({top:0,behavior:'smooth'});}
+function tog(h){h.closest('.sp').classList.toggle('open');}
+function ea(i){P[i].querySelectorAll('.sp').forEach(s=>s.classList.add('open'));}
+function ca(i){P[i].querySelectorAll('.sp').forEach(s=>s.classList.remove('open'));}
+const sb=document.getElementById('st');
+window.addEventListener('scroll',()=>sb.classList.toggle('v',window.scrollY>300));
+</script>
+</body>
+</html>
